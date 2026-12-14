@@ -21,8 +21,9 @@ function formatRupees(amount) {
 
 function buildQuoteUrl(courtId, playDate, startHour, hours) {
   // The URL the page calls to get a price quote from the server
+  // AI-assisted (OpenAI Codex), verified by the URL contract regression test.
   const params = new URLSearchParams({
-    court_id: courtId, date: playDate, start: startHour, hours: hours
+    court_id: courtId, date: playDate, start_hour: startHour, hours: hours
   });
   return "/api/quote?" + params.toString();
 }
