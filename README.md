@@ -1,7 +1,7 @@
 # JRBA Full-Stack Sports Arena
 
 Live app: **Add your Render URL after deployment**<br>
-Repository: https://github.com/dikshit1126/jrba-fullstack-URK23CS1126
+Repository: https://github.com/dikshit1126/jrba-fullstack-urk23cs1126
 
 A Flask and SQLite court-booking app for Aadukalam Sports Arena. It includes seeded arena data, JSON APIs, password-hashed accounts, owner-protected bookings, server-calculated quotes, and a responsive browser page.
 
