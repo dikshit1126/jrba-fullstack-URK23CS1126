@@ -13,3 +13,12 @@ test("quote URL sends start_hour, as required by the API contract", () => {
     "/api/quote?court_id=1&date=2026-12-12&start_hour=18&hours=2",
   );
 });
+
+test("quote summary uses the API total field instead of displaying NaN", () => {
+  assert.strictEqual(
+    q.quoteSummary({
+      subtotal: 3200, gst: 576, total: 3776, lines: [{}, {}],
+    }),
+    "2 hours: ₹3,200 + GST ₹576 = ₹3,776",
+  );
+});
