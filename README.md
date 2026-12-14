@@ -1,6 +1,6 @@
 # JRBA Full-Stack Sports Arena
 
-Live app: **Add your Render URL after deployment**<br>
+Live app: https://aadukalam-sports-arena.onrender.com/<br>
 Repository: https://github.com/dikshit1126/jrba-fullstack-urk23cs1126
 
 A Flask and SQLite court-booking app for Aadukalam Sports Arena. It includes seeded arena data, JSON APIs, password-hashed accounts, owner-protected bookings, server-calculated quotes, and a responsive browser page.
@@ -26,7 +26,7 @@ Open http://127.0.0.1:5000. On first run the app creates `arena.db`, loads `sche
 | `SECRET_KEY` | `dev-only-secret` | Generate a unique secret in Render; never commit it |
 | `DATABASE_PATH` | `arena.db` | `arena.db` |
 
-Copy `.env.example` to `.env` only if you use a local environment loader. The app reads environment variables directly. Production refuses to start with the development secret. The free Render filesystem is ephemeral; the sample database is recreated from the SQL files after a restart or redeploy, as expected by this assessment.
+Copy `.env.example` to `.env` only if you use a local environment loader. The app reads environment variables directly. Production refuses to start with the development secret. The free Render filesystem is ephemeral; the sample database is recreated from the SQL files after a restart or redeploy, as expected by this assessment. Confirm the live health endpoint reports `env: production` after setting `APP_ENV=production` in Render.
 
 ## API endpoints
 
