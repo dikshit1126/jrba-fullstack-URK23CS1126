@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10231d">
+  <meta name="description" content="Book football, badminton and cricket courts at Aadukalam Sports Arena.">
+  <title>Aadukalam Sports Arena</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Aadukalam Sports Arena home">
+      <span class="brand-mark" aria-hidden="true">A</span>
+      <span>AADUKALAM<span class="brand-sub">SPORTS ARENA</span></span>
+    </a>
+    <button id="mobile-menu" class="mobile-menu" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
+    <nav id="primary-nav" class="nav-links" aria-label="Main navigation">
+      <a href="#sports">Sports</a>
+      <a href="#booking">Book a court</a>
+      <a href="#my-bookings" id="my-bookings-link" hidden>My bookings</a>
+      <a href="#staff-section" id="staff-link" hidden>Bookings desk</a>
+    </nav>
+    <div class="account-actions">
+      <span id="account-label" class="account-label"></span>
+      <button id="login-open" class="button button-quiet" type="button">Log in</button>
+      <button id="register-open" class="button button-light" type="button">Join now</button>
+      <button id="logout-button" class="button button-quiet" type="button" hidden>Log out</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="live-dot"></span> YOUR GAME STARTS HERE</p>
+        <h1>Make time<br>for <em>your game.</em></h1>
+        <p class="hero-text">Great courts. Good people. One easy booking. Find your next game at Aadukalam.</p>
+        <a class="button button-lime" href="#booking">Find a court <span aria-hidden="true">↗</span></a>
+        <div class="hero-note"><span class="note-line"></span> BOOK YOUR NEXT SESSION IN MINUTES</div>
+      </div>
+      <div class="hero-art" role="img" aria-label="Illustration of a football on a sports court">
+        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+        <div class="art-ball" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44"/><path d="m50 31 15 11-6 18H41l-6-18 15-11Zm0 0-4-18m19 29 18-4m-24 23 7 18M41 60l-7 17m1-35-18-4m30 49-2 18m24-30 16 7"/></svg></div>
+        <div class="art-label"><span>PLAY YOUR WAY</span><strong>01 — 03</strong></div>
+        <div class="art-stripe"></div>
+      </div>
+      <div class="hero-bottom"><span>CHENNAI, INDIA</span><span>OPEN DAILY · 7 AM — 10 PM</span><span>01 / 03</span></div>
+    </section>
+
+    <section class="service-points" aria-label="Booking features">
+      <div><span class="service-icon">01</span><p><strong>Live availability</strong><small>See open sessions at a glance</small></p></div>
+      <div><span class="service-icon">02</span><p><strong>Flexible sessions</strong><small>Book one or two hours</small></p></div>
+      <div><span class="service-icon">03</span><p><strong>Clear pricing</strong><small>Know the total before you book</small></p></div>
+    </section>
+
+    <section id="sports" class="sports-section section-wrap">
+      <div class="section-heading">
+        <div><p class="eyebrow">PICK YOUR PLAY</p><h2>Find your <em>court.</em></h2></div>
+        <p>From a quick rally to a full match, there’s a spot for every kind of player.</p>
+      </div>
+      <div class="sport-grid">
+        <button class="sport-card football-card" type="button" data-sport="football">
+          <span class="sport-index">01 / TEAM SPORT</span><svg class="sport-symbol" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="36"/><path d="m50 35 13 9-5 15H42l-5-15 13-9Zm0 0-4-20m17 29 18-4M58 59l7 17m-23-17-7 17m2-32-18-4m30 43-2 19m23-34 17 7"/></svg>
+          <span class="sport-card-bottom"><span><strong>Football</strong><small>Bring the whole team</small></span><span class="round-arrow">↗</span></span>
+        </button>
+        <button class="sport-card badminton-card" type="button" data-sport="badminton">
+          <span class="sport-index">02 / RACKET SPORT</span><svg class="sport-symbol shuttle-icon" viewBox="0 0 100 100" aria-hidden="true"><path d="m43 60 27-34c5-6 14 2 8 8L51 68M43 60l8 8m-8-8L22 39m29 29 17 17M22 39l-8-8m8 8-5 10m5-10 10-5m-10 5-1-12m1 12-12 2m12-2 6-10m-6 10-11 8m11-8 2 12m-2-12 12-2m-12 2 7-11"/></svg>
+          <span class="sport-card-bottom"><span><strong>Badminton</strong><small>Quick feet, sharp shots</small></span><span class="round-arrow">↗</span></span>
+        </button>
+        <button class="sport-card cricket-card" type="button" data-sport="cricket">
+          <span class="sport-index">03 / BAT &amp; BALL</span><svg class="sport-symbol cricket-icon" viewBox="0 0 100 100" aria-hidden="true"><path d="M24 70 62 29c5-5 12 2 7 7L31 77c-3 3-10-4-7-7Zm38-41 9-10 9 8-9 10M71 58v23m10-23v23m10-23v23M65 81h32"/><circle cx="28" cy="75" r="4"/></svg>
+          <span class="sport-card-bottom"><span><strong>Cricket</strong><small>Make every over count</small></span><span class="round-arrow">↗</span></span>
+        </button>
+      </div>
+    </section>
+
+    <section id="booking" class="booking-section">
+      <div class="section-wrap">
+        <div class="section-heading booking-heading">
+          <div><p class="eyebrow">THE GOOD PART</p><h2>Book your <em>next game.</em></h2></div>
+          <p>Pick a date, choose a time and leave the rest to us.</p>
+        </div>
+        <div class="booking-toolbar">
+          <label class="date-control"><span>PLAYING ON</span><input id="booking-date" type="date" required></label>
+          <div class="date-shortcuts" aria-label="Quick date selection">
+            <button type="button" data-date-offset="0">Today</button>
+            <button type="button" data-date-offset="1">Tomorrow</button>
+          </div>
+          <label class="sport-control"><span>SPORT</span>
+            <select id="sport-filter"><option value="">All sports</option><option value="football">Football</option><option value="badminton">Badminton</option><option value="cricket">Cricket</option></select>
+          </label>
+          <label class="search-control"><span>FIND A COURT</span><input id="court-search" type="search" placeholder="Search court name"></label>
+          <label class="duration-control"><span>SESSION</span>
+            <select id="duration-filter"><option value="1">1 hour</option><option value="2">2 hours</option></select>
+          </label>
+          <span class="hours-note">OPEN DAILY <strong>07:00 — 22:00</strong></span>
+        </div>
+        <div id="availability-summary" class="availability-summary" aria-live="polite"></div>
+        <div id="availability" class="court-list" aria-live="polite"><div class="empty-state">Choose a date to see courts and available times.</div></div>
+      </div>
+    </section>
+
+    <section id="my-bookings" class="my-bookings-section section-wrap" hidden>
+      <div class="section-heading">
+        <div><p class="eyebrow">YOUR SESSIONS</p><h2>On the <em>calendar.</em></h2></div>
+        <p>Keep track of the games you’ve got coming up.</p>
+      </div>
+      <div id="booking-history" class="history-list" aria-live="polite"></div>
+    </section>
+
+    <section id="staff-section" class="staff-section section-wrap" hidden>
+      <div class="section-heading">
+        <div><p class="eyebrow">ARENA DESK</p><h2>All <em>bookings.</em></h2></div>
+        <p>Staff view of customer bookings across the arena.</p>
+      </div>
+      <div id="staff-bookings" class="history-list" aria-live="polite"></div>
+    </section>
+
+    <section class="closing-banner">
+      <p class="eyebrow">YOUR COURT IS WAITING</p>
+      <h2>Show up.<br><em>Play more.</em></h2>
+      <a class="button button-lime" href="#booking">Find your slot <span aria-hidden="true">↗</span></a>
+      <span class="banner-ball" aria-hidden="true">◉</span>
+    </section>
+  </main>
+
+  <footer class="footer"><a class="brand" href="#top"><span class="brand-mark">A</span><span>AADUKALAM<span class="brand-sub">SPORTS ARENA</span></span></a><span>GOOD GAMES. GOOD COMPANY.</span><span>© <span id="year"></span> AADUKALAM</span></footer>
+
+  <dialog id="auth-dialog" class="auth-dialog">
+    <button class="dialog-close" id="dialog-close" type="button" aria-label="Close">×</button>
+    <p class="eyebrow" id="auth-eyebrow">WELCOME BACK</p><h2 id="auth-title">Good to see <em>you.</em></h2>
+    <form id="auth-form">
+      <label id="name-field" hidden>Your name<input name="name" autocomplete="name" maxlength="100"></label>
+      <label>Email address<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+      <label>Password<input name="password" type="password" autocomplete="current-password" required minlength="8" maxlength="256"></label>
+      <button class="button button-dark" id="auth-submit" type="submit">Log in <span aria-hidden="true">↗</span></button>
+      <p id="auth-error" class="form-error" role="alert"></p>
+    </form>
+    <button class="text-button" id="auth-switch" type="button">New to Aadukalam? Create an account</button>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
