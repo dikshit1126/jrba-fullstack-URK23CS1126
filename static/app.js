@@ -1,10 +1,20 @@
-// AI-assisted (OpenAI Codex), checked against the API contract and local tests.
+// AI-assisted (OpenAI Codex), preserves the existing API and booking interactions.
 (() => {
   const $ = (selector) => document.querySelector(selector);
   const state = { courtId: null, hour: null, user: null };
 
   function setMessage(message) {
     $("#message").textContent = message || "";
+  }
+
+  function setAuthMode(mode) {
+    const registering = mode === "register";
+    $("#login-form").hidden = registering;
+    $("#register-form").hidden = !registering;
+    $("#auth-login-tab").classList.toggle("active", !registering);
+    $("#auth-register-tab").classList.toggle("active", registering);
+    $("#auth-login-tab").setAttribute("aria-selected", String(!registering));
+    $("#auth-register-tab").setAttribute("aria-selected", String(registering));
   }
 
   async function api(path, options = {}) {
@@ -26,13 +36,18 @@
 
   function updateAccount(user) {
     state.user = user;
-    $("#user-info").textContent = user ? `Logged in as ${user.name}` : "Not logged in";
+    $("#user-info").textContent = user ? `Hello, ${user.name}` : "Guest";
     $("#logout-btn").hidden = !user;
-    $("#login-form").hidden = Boolean(user);
-    $("#register-form").hidden = Boolean(user);
+    $("#account-link").hidden = Boolean(user);
+    $("#account-card").hidden = Boolean(user);
     $("#book-btn").disabled = !user || state.hour === null;
     if (user) loadBookings();
-    else $("#my-bookings").replaceChildren();
+    else {
+      $("#my-bookings").replaceChildren();
+      $(".bookings-hint").textContent = "Sign in to see and manage your bookings.";
+      $(".bookings-hint").hidden = false;
+      setAuthMode("login");
+    }
   }
 
   async function loadCourts() {
@@ -118,6 +133,9 @@
         }
         list.append(item);
       });
+      const hint = $(".bookings-hint");
+      hint.hidden = result.bookings.length > 0;
+      hint.textContent = "No bookings yet. Choose a court to make your first reservation.";
     } catch (error) {
       setMessage(error.message);
     }
@@ -172,6 +190,9 @@
   async function initialize() {
     $("#date-input").value = todayISO();
     $("#date-input").min = todayISO();
+    $("#year").textContent = String(new Date().getFullYear());
+    $("#auth-login-tab").addEventListener("click", () => setAuthMode("login"));
+    $("#auth-register-tab").addEventListener("click", () => setAuthMode("register"));
     $("#court-select").addEventListener("change", async (event) => {
       state.courtId = Number(event.target.value);
       await loadSlots();

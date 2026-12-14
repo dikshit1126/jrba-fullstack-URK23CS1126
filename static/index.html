@@ -3,72 +3,155 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#10231d">
-  <meta name="description" content="Book a court at Aadukalam Sports Arena.">
-  <title>Aadukalam Sports Arena</title>
+  <meta name="theme-color" content="#10291f">
+  <meta name="description" content="Reserve premium football, badminton and cricket facilities in Salem.">
+  <title>Aadukalam Sports Arena — Play well.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-  <!-- AI-assisted (OpenAI Codex), checked against required IDs and mobile layout. -->
-  <main class="page-shell">
-    <header class="topbar">
-      <a class="brand" href="/">AADUKALAM <span>SPORTS ARENA · SALEM</span></a>
-      <p id="user-info" aria-live="polite">Not logged in</p>
-      <button id="logout-btn" type="button" hidden>Log out</button>
-    </header>
+  <!-- AI-assisted (OpenAI Codex), styled around the existing JRBA booking interactions. -->
+  <div class="announcement"><span class="status-dot" aria-hidden="true"></span> COURTS OPEN DAILY <span class="announcement-divider">·</span> SALEM, TAMIL NADU</div>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Aadukalam Sports Arena home">
+      <span class="brand-mark" aria-hidden="true">A</span>
+      <span class="brand-name">AADUKALAM<span>SPORTS ARENA</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#sports">Facilities</a>
+      <a href="#booking">Book a court</a>
+      <a href="#my-bookings">My bookings</a>
+    </nav>
+    <div class="header-account">
+      <span id="user-info" aria-live="polite">Guest</span>
+      <a class="button button-outline" href="#account-card" id="account-link">Sign in</a>
+      <button id="logout-btn" class="button button-outline" type="button" hidden>Log out</button>
+    </div>
+  </header>
 
-    <section class="intro">
-      <p class="eyebrow">GOOD GAMES START HERE</p>
-      <h1>Find your <em>court.</em></h1>
-      <p>Choose a court, date and time. Your final price is calculated by the server.</p>
-    </section>
-
-    <section class="card auth-card" aria-label="Account">
-      <form id="login-form" class="auth-form">
-        <h2>Log in</h2>
-        <label for="login-email">Email</label>
-        <input id="login-email" name="email" type="email" autocomplete="email" required>
-        <label for="login-password">Password</label>
-        <input id="login-password" name="password" type="password" autocomplete="current-password" required>
-        <button type="submit">Log in</button>
-      </form>
-      <form id="register-form" class="auth-form">
-        <h2>Create an account</h2>
-        <label for="reg-name">Name</label>
-        <input id="reg-name" name="name" autocomplete="name" required minlength="2" maxlength="60">
-        <label for="reg-email">Email</label>
-        <input id="reg-email" name="email" type="email" autocomplete="email" required>
-        <label for="reg-password">Password</label>
-        <input id="reg-password" name="password" type="password" autocomplete="new-password" required minlength="8">
-        <button type="submit">Register</button>
-      </form>
-    </section>
-
-    <section class="card booking-card" aria-labelledby="booking-title">
-      <p class="eyebrow">BOOK A SESSION</p>
-      <h2 id="booking-title">Choose your slot</h2>
-      <div class="controls">
-        <label for="court-select">Court</label>
-        <select id="court-select"></select>
-        <label for="date-input">Date</label>
-        <input id="date-input" type="date" required>
-        <label for="hours-select">Hours</label>
-        <select id="hours-select"><option value="1">1 hour</option><option value="2">2 hours</option><option value="3">3 hours</option></select>
+  <main id="top">
+    <section class="hero section-wrap">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> A BETTER WAY TO PLAY</p>
+        <h1>Your game.<br><em>Your court.</em></h1>
+        <p class="hero-lede">Thoughtfully maintained courts, easy online booking and a little more time doing what you love.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#booking">Explore availability <span aria-hidden="true">↗</span></a>
+          <span class="hero-hours"><strong>06:00 — 22:00</strong><small>Open every day</small></span>
+        </div>
+        <div class="hero-proof"><span class="proof-mark">01</span><span>Three sports. One easy booking.</span></div>
       </div>
-      <h3>Available times</h3>
-      <div id="slots" class="slots" aria-live="polite">Loading…</div>
-      <p id="quote" class="quote" aria-live="polite">Select a time to see a quote.</p>
-      <button id="book-btn" type="button" disabled>Book selected slot</button>
-      <p id="message" role="status" aria-live="polite"></p>
+      <div class="hero-art" role="img" aria-label="Abstract aerial view of a green sports court">
+        <div class="court-art">
+          <div class="court-outline"></div><div class="court-half"></div><div class="court-circle"></div>
+          <div class="court-box court-box-top"></div><div class="court-box court-box-bottom"></div>
+          <span class="court-coordinate">11°40' N · 78°08' E</span>
+          <div class="art-label"><span>THE HOME COURT</span><strong>SALEM, IN</strong></div>
+        </div>
+        <div class="art-stamp"><span>EST.</span><strong>2026</strong></div>
+      </div>
     </section>
 
-    <section class="card bookings-card">
-      <p class="eyebrow">YOUR SESSIONS</p>
-      <h2>My bookings</h2>
-      <ul id="my-bookings" aria-live="polite"></ul>
+    <section class="service-strip" aria-label="Arena highlights">
+      <div><span class="strip-number">01</span><span><strong>Live availability</strong><small>Choose a time that works</small></span></div>
+      <div><span class="strip-number">02</span><span><strong>Clear pricing</strong><small>See your quote upfront</small></span></div>
+      <div><span class="strip-number">03</span><span><strong>Simple booking</strong><small>Manage every session online</small></span></div>
     </section>
-    <footer>Open daily · 6 AM – 10 PM · Prices shown in Indian rupees</footer>
+
+    <section id="sports" class="sports-section section-wrap">
+      <div class="section-heading">
+        <div><p class="eyebrow">MADE FOR YOUR GAME</p><h2>Space to <em>play.</em></h2></div>
+        <p>Find the right court for a quick practice, a friendly match or the whole team.</p>
+      </div>
+      <div class="facility-grid">
+        <article class="facility-card facility-football">
+          <span class="facility-index">01 / TEAM SPORT</span><span class="facility-symbol symbol-football" aria-hidden="true">F</span>
+          <div><h3>Football</h3><p>Quality turf for five-a-side and seven-a-side games.</p></div><a href="#booking" aria-label="Book a football court">↗</a>
+        </article>
+        <article class="facility-card facility-badminton">
+          <span class="facility-index">02 / RACKET SPORT</span><span class="facility-symbol symbol-badminton" aria-hidden="true">B</span>
+          <div><h3>Badminton</h3><p>Indoor courts ready for rallies, drills and doubles.</p></div><a href="#booking" aria-label="Book a badminton court">↗</a>
+        </article>
+        <article class="facility-card facility-cricket">
+          <span class="facility-index">03 / BAT &amp; BALL</span><span class="facility-symbol symbol-cricket" aria-hidden="true">C</span>
+          <div><h3>Cricket</h3><p>A dedicated net to make every practice count.</p></div><a href="#booking" aria-label="Book a cricket net">↗</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="booking" class="booking-section">
+      <div class="section-wrap">
+        <div class="section-heading booking-heading">
+          <div><p class="eyebrow">YOUR NEXT SESSION</p><h2>Find your <em>time.</em></h2></div>
+          <p>Select a court and date to see current availability and a clear price quote.</p>
+        </div>
+        <div class="booking-layout">
+          <aside class="booking-controls card-surface">
+            <div class="control-heading"><span class="control-step">01</span><div><strong>Set your session</strong><small>Choose your court and date</small></div></div>
+            <label for="court-select">COURT</label>
+            <select id="court-select"></select>
+            <label for="date-input">PLAYING ON</label>
+            <input id="date-input" type="date" required>
+            <label for="hours-select">SESSION LENGTH</label>
+            <select id="hours-select"><option value="1">1 hour</option><option value="2">2 hours</option><option value="3">3 hours</option></select>
+            <div class="control-note"><span aria-hidden="true">i</span> Peak-hour and weekend rates are included in your quote.</div>
+          </aside>
+          <div class="availability-panel card-surface">
+            <div class="availability-heading"><div><span class="control-step">02</span><div><strong>Available times</strong><small>Choose a start time</small></div></div><span class="open-label"><span class="status-dot"></span> OPEN DAILY</span></div>
+            <div id="slots" class="slots" aria-live="polite">Loading…</div>
+            <div class="slot-legend"><span><i class="legend-dot legend-open"></i> Available</span><span><i class="legend-dot legend-booked"></i> Booked</span></div>
+            <div class="quote-box"><span class="quote-label">PRICE SUMMARY</span><p id="quote" aria-live="polite">Select a time to see your quote.</p></div>
+            <div class="booking-action"><p id="message" role="status" aria-live="polite"></p><button id="book-btn" class="button button-primary" type="button" disabled>Confirm booking <span aria-hidden="true">↗</span></button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="account" class="account-section section-wrap">
+      <div class="section-heading account-heading">
+        <div><p class="eyebrow">YOUR ARENA ACCOUNT</p><h2>Good to <em>see you.</em></h2></div>
+        <p>Sign in to book and keep your sessions in one place.</p>
+      </div>
+      <div id="account-card" class="account-card card-surface">
+        <div class="auth-switch" role="tablist" aria-label="Account access">
+          <button id="auth-login-tab" class="auth-tab active" type="button" role="tab" aria-selected="true">Sign in</button>
+          <button id="auth-register-tab" class="auth-tab" type="button" role="tab" aria-selected="false">Create account</button>
+        </div>
+        <div id="auth-card">
+          <form id="login-form" class="auth-form">
+            <label for="login-email">EMAIL ADDRESS</label>
+            <input id="login-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
+            <label for="login-password">PASSWORD</label>
+            <input id="login-password" name="password" type="password" autocomplete="current-password" required placeholder="Your password">
+            <button class="button button-primary" type="submit">Sign in <span aria-hidden="true">↗</span></button>
+          </form>
+          <form id="register-form" class="auth-form" hidden>
+            <label for="reg-name">YOUR NAME</label>
+            <input id="reg-name" name="name" autocomplete="name" required minlength="2" maxlength="60" placeholder="Full name">
+            <label for="reg-email">EMAIL ADDRESS</label>
+            <input id="reg-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
+            <label for="reg-password">PASSWORD</label>
+            <input id="reg-password" name="password" type="password" autocomplete="new-password" required minlength="8" placeholder="At least 8 characters">
+            <button class="button button-primary" type="submit">Create account <span aria-hidden="true">↗</span></button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="my-bookings-section" class="my-bookings-section">
+      <div class="section-wrap">
+        <div class="section-heading">
+          <div><p class="eyebrow">YOUR PLAYBOOK</p><h2>Upcoming <em>sessions.</em></h2></div>
+          <p>Your confirmed and past bookings, together in one view.</p>
+        </div>
+        <div class="bookings-surface card-surface"><ul id="my-bookings" aria-live="polite"></ul><p class="bookings-hint">Sign in to see and manage your bookings.</p></div>
+      </div>
+    </section>
   </main>
+
+  <footer class="site-footer"><a class="brand footer-brand" href="#top"><span class="brand-mark">A</span><span class="brand-name">AADUKALAM<span>SPORTS ARENA</span></span></a><span>Good games. Good company.</span><span>SALEM · TAMIL NADU</span><span>© <span id="year">2026</span> AADUKALAM</span></footer>
   <script src="/static/quote.js"></script>
   <script src="/static/app.js"></script>
 </body>
