@@ -1,19 +1,15 @@
 services:
   - type: web
-    name: aadukalam-sports-arena
+    name: jrba-fullstack-urk23cs1126
     runtime: python
-    plan: starter
+    plan: free
     buildCommand: pip install -r requirements.txt
     startCommand: gunicorn app:app
     healthCheckPath: /api/health
     envVars:
       - key: DATABASE_PATH
-        value: /var/data/aadukalam.db
-      - key: SESSION_COOKIE_SECURE
-        value: "true"
+        value: arena.db
+      - key: APP_ENV
+        value: production
       - key: SECRET_KEY
         generateValue: true
-    disk:
-      name: aadukalam-data
-      mountPath: /var/data
-      sizeGB: 1

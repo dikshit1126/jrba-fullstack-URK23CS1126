@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10231d">
+  <meta name="description" content="Book a court at Aadukalam Sports Arena.">
+  <title>Aadukalam Sports Arena</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <!-- AI-assisted (OpenAI Codex), checked against required IDs and mobile layout. -->
+  <main class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="/">AADUKALAM <span>SPORTS ARENA · SALEM</span></a>
+      <p id="user-info" aria-live="polite">Not logged in</p>
+      <button id="logout-btn" type="button" hidden>Log out</button>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">GOOD GAMES START HERE</p>
+      <h1>Find your <em>court.</em></h1>
+      <p>Choose a court, date and time. Your final price is calculated by the server.</p>
+    </section>
+
+    <section class="card auth-card" aria-label="Account">
+      <form id="login-form" class="auth-form">
+        <h2>Log in</h2>
+        <label for="login-email">Email</label>
+        <input id="login-email" name="email" type="email" autocomplete="email" required>
+        <label for="login-password">Password</label>
+        <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+        <button type="submit">Log in</button>
+      </form>
+      <form id="register-form" class="auth-form">
+        <h2>Create an account</h2>
+        <label for="reg-name">Name</label>
+        <input id="reg-name" name="name" autocomplete="name" required minlength="2" maxlength="60">
+        <label for="reg-email">Email</label>
+        <input id="reg-email" name="email" type="email" autocomplete="email" required>
+        <label for="reg-password">Password</label>
+        <input id="reg-password" name="password" type="password" autocomplete="new-password" required minlength="8">
+        <button type="submit">Register</button>
+      </form>
+    </section>
+
+    <section class="card booking-card" aria-labelledby="booking-title">
+      <p class="eyebrow">BOOK A SESSION</p>
+      <h2 id="booking-title">Choose your slot</h2>
+      <div class="controls">
+        <label for="court-select">Court</label>
+        <select id="court-select"></select>
+        <label for="date-input">Date</label>
+        <input id="date-input" type="date" required>
+        <label for="hours-select">Hours</label>
+        <select id="hours-select"><option value="1">1 hour</option><option value="2">2 hours</option><option value="3">3 hours</option></select>
+      </div>
+      <h3>Available times</h3>
+      <div id="slots" class="slots" aria-live="polite">Loading…</div>
+      <p id="quote" class="quote" aria-live="polite">Select a time to see a quote.</p>
+      <button id="book-btn" type="button" disabled>Book selected slot</button>
+      <p id="message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="card bookings-card">
+      <p class="eyebrow">YOUR SESSIONS</p>
+      <h2>My bookings</h2>
+      <ul id="my-bookings" aria-live="polite"></ul>
+    </section>
+    <footer>Open daily · 6 AM – 10 PM · Prices shown in Indian rupees</footer>
+  </main>
+  <script src="/static/quote.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -25,3 +25,12 @@ Add a dated entry whenever AI assistance contributes to this assessment. Review 
 - **Task:** Review local court and booking data supplied by the project owner.
 - **Assistance used:** Read the owner's database screenshots to confirm the four seeded courts and hourly prices shown in the `courts` table: Football Pitch 1 (₹1,200), Badminton Courts 1 and 2 (₹300 each), and Cricket Practice Pitch (₹1,000). Updated the README inventory.
 - **Privacy note:** A previous screenshot included a customer name, email, and password hash. It should not be used in project evidence; use anonymized accounts and redact personal data.
+
+## 14 December 2026 — JRBA assessment implementation
+
+- **Tool:** OpenAI Codex.
+- **Task:** Implement the supplied JRBA assessment brief and debug the six quote tickets.
+- **Assistance used:** Extracted the supplied starter files from the PDF; aligned the app with its SQLite schema and API contracts; corrected quote URL fields, total-field naming, 18:00 peak boundary, 22:00 closing boundary, GST rounding and Indian-time date formatting; added Python integration/API tests, Node tests, SQL files, and GitHub Actions configuration.
+- **Human review:** The project owner should review each code change, rewrite the BUGS.md explanations in their own words, fill the report scaffold, add genuine screenshots and complete the AI-log reflection.
+- **Validation:** Locally, `python -m pytest -v` passed 31 tests and `node --test tests/quote.test.js` passed 4 tests. GitHub Actions, live Render behavior and a mobile browser have not yet been verified.
+- **AI correction:** An earlier suggestion to use hosted PostgreSQL did not follow the PDF's SQLite-only and free-hosting requirements. The app configuration was changed back to SQLite after checking the brief.
