@@ -22,3 +22,7 @@ test("quote summary uses the API total field instead of displaying NaN", () => {
     "2 hours: ₹3,200 + GST ₹576 = ₹3,776",
   );
 });
+
+test("todayISO uses the Indian calendar date after midnight UTC", () => {
+  assert.strictEqual(q.todayISO(new Date("2026-12-12T20:00:00Z")), "2026-12-13");
+});
